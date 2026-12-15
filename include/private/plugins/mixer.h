@@ -1,6 +1,6 @@
 /*
- * Copyright (C) 2023 Linux Studio Plugins Project <https://lsp-plug.in/>
- *           (C) 2023 Vladimir Sadovnikov <sadko4u@gmail.com>
+ * Copyright (C) 2026 Linux Studio Plugins Project <https://lsp-plug.in/>
+ *           (C) 2026 Vladimir Sadovnikov <sadko4u@gmail.com>
  *
  * This file is part of lsp-plugins-mixer
  * Created on: 25 нояб. 2020 г.
@@ -82,6 +82,7 @@ namespace lsp
                     plug::IPort        *pSolo;          // Solo switch
                     plug::IPort        *pMute;          // Mute switch
                     plug::IPort        *pPhase;         // Phase invert switch
+                    plug::IPort        *pDim;           // Dim button
                     plug::IPort        *pPan;           // Panning port
                     plug::IPort        *pBalance;       // Balance port
                     plug::IPort        *pOutGain;       // Output gain

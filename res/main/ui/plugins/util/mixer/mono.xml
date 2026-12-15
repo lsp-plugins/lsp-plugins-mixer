@@ -43,11 +43,12 @@
 			</cell>
 			<ui:with bright="(:cm_${i} or ((${has_solo}) and !:cs_${i})) ? 0.75 : 1.0" bg.bright="(:cm_${i} or ((${has_solo}) and !:cs_${i})) ? :const_bg_darken : 1.0">
 				<cell cols="2" pad.v="4" pad.h="6">
-					<hbox>
+					<grid rows="2" cols="2">
 						<button id="cs_${i}" text="labels.chan.S_olo" ui:inject="Button_green_8" font.size="8" pad.r="6" hfill="true" expand="false"/>
-						<button id="cm_${i}" text="labels.chan.M_ute" ui:inject="Button_red_8" font.size="8" pad.r="6" hfill="true" expand="false"/>
-						<button id="ci_${i}" text="labels.chan.P_hase" ui:inject="Button_yellow_8" font.size="8" hfill="true" expand="false"/>
-					</hbox>
+						<button id="cm_${i}" text="labels.chan.M_ute" ui:inject="Button_red_8" font.size="8" hfill="true" expand="false"/>
+						<button id="ci_${i}" text="labels.chan.P_hase" ui:inject="Button_yellow_8" font.size="8" pad.r="6" hfill="true" expand="false"/>
+						<button id="cd_${i}" text="labels.chan.D_im" ui:inject="Button_blue_8" font.size="8" hfill="true" expand="false"/>
+					</grid>
 				</cell>
 			</ui:with>
 			<cell cols="2" bg.color="bg" pad.v="2" vreduce="true" vexpand="false">

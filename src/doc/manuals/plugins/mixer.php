@@ -37,6 +37,7 @@
 	<li><b>S</b> - solo the channel.</li>
 	<li><b>M</b> - mute the channel.</li>
 	<li><b>P</b> - invert the phase for the channel.</li>
+	<li><b>D</b> - dim the channel - reduce the gain of the channel by 24 dB.</li>
 	<?php if ($m == 's') { ?>
 	<li><b>Pan</b> - the panning knobs for both left and right channels of the stereo channel.</li>
 	<li><b>Balance</b> - the balance between left and right channels of the stereo channel.</li>

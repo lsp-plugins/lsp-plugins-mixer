@@ -1,6 +1,6 @@
 /*
- * Copyright (C) 2024 Linux Studio Plugins Project <https://lsp-plug.in/>
- *           (C) 2024 Vladimir Sadovnikov <sadko4u@gmail.com>
+ * Copyright (C) 2026 Linux Studio Plugins Project <https://lsp-plug.in/>
+ *           (C) 2026 Vladimir Sadovnikov <sadko4u@gmail.com>
  *
  * This file is part of lsp-plugins-mixer
  * Created on: 25 нояб. 2020 г.
@@ -180,6 +180,7 @@ namespace lsp
                 c->pSolo        = NULL;
                 c->pMute        = NULL;
                 c->pPhase       = NULL;
+                c->pDim         = NULL;
                 c->pPan         = NULL;
                 c->pBalance     = NULL;
                 c->pOutGain     = NULL;
@@ -237,8 +238,8 @@ namespace lsp
             {
                 for (size_t i=0; i<nMChannels; i += 2)
                 {
-                    mix_channel_t *l        = &vMChannels[i];
-                    mix_channel_t *r        = &vMChannels[i+1];
+                    mix_channel_t * const l = &vMChannels[i];
+                    mix_channel_t * const r = &vMChannels[i+1];
 
                     BIND_PORT(l->pIn);
                     BIND_PORT(r->pIn);
@@ -249,6 +250,7 @@ namespace lsp
                     BIND_PORT(l->pSolo);
                     BIND_PORT(l->pMute);
                     BIND_PORT(l->pPhase);
+                    BIND_PORT(l->pDim);
                     BIND_PORT(l->pPan);
                     BIND_PORT(r->pPan);
                     BIND_PORT(l->pBalance);
@@ -259,6 +261,7 @@ namespace lsp
                     r->pSolo                = l->pSolo;
                     r->pMute                = l->pMute;
                     r->pPhase               = l->pPhase;
+                    r->pDim                 = l->pDim;
                     r->pBalance             = l->pBalance;
                     r->pOutGain             = l->pOutGain;
                 }
@@ -267,7 +270,7 @@ namespace lsp
             {
                 for (size_t i=0; i<nMChannels; ++i)
                 {
-                    mix_channel_t *c        = &vMChannels[i];
+                    mix_channel_t * const c = &vMChannels[i];
 
                     BIND_PORT(c->pIn);
                     SKIP_PORT("Return name");
@@ -276,6 +279,7 @@ namespace lsp
                     BIND_PORT(c->pSolo);
                     BIND_PORT(c->pMute);
                     BIND_PORT(c->pPhase);
+                    BIND_PORT(c->pDim);
                     BIND_PORT(c->pOutGain);
                     BIND_PORT(c->pOutLevel);
                 }
@@ -321,53 +325,53 @@ namespace lsp
             // Update settings for primary channels
             for (size_t i=0; i<nPChannels; ++i)
             {
-                primary_channel_t *c    = &vPChannels[i];
+                primary_channel_t * const c = &vPChannels[i];
                 c->sBypass.set_bypass(bypass);
 
-                float out_gain          = c->pOutGain->value();
-                c->fOldDry              = c->fDry;
-                c->fDry                 = c->pDry->value() * out_gain;
-                c->fOldWet              = c->fWet;
-                c->fWet                 = c->pWet->value() * out_gain;
+                const float out_gain        = c->pOutGain->value();
+                c->fOldDry                  = c->fDry;
+                c->fDry                     = c->pDry->value() * out_gain;
+                c->fOldWet                  = c->fWet;
+                c->fWet                     = c->pWet->value() * out_gain;
             }
 
             // Apply balance
             if (nPChannels > 1)
             {
-                primary_channel_t *l    = &vPChannels[0];
-                primary_channel_t *r    = &vPChannels[1];
+                primary_channel_t * const l = &vPChannels[0];
+                primary_channel_t * const r = &vPChannels[1];
 
-                float balance           = pBalance->value() * 0.01f;
-                float bal_l             = 1.0f - balance;
-                float bal_r             = 1.0f + balance;
-                float pan               = (pMonoOut->value() >= 0.5f) ? 0.5f : 1.0f;
+                const float balance         = pBalance->value() * 0.01f;
+                const float bal_l           = 1.0f - balance;
+                const float bal_r           = 1.0f + balance;
+                const float pan             = (pMonoOut->value() >= 0.5f) ? 0.5f : 1.0f;
 
-                l->fOldGain[0]          = l->fGain[0];
-                l->fOldGain[1]          = l->fGain[1];
-                r->fOldGain[0]          = r->fGain[0];
-                r->fOldGain[1]          = r->fGain[1];
+                l->fOldGain[0]              = l->fGain[0];
+                l->fOldGain[1]              = l->fGain[1];
+                r->fOldGain[0]              = r->fGain[0];
+                r->fOldGain[1]              = r->fGain[1];
 
-                l->fGain[0]             = (pan) * bal_l;
-                l->fGain[1]             = (1.0f - pan) * bal_r;
-                r->fGain[0]             = (1.0f - pan) * bal_l;
-                r->fGain[1]             = (pan) * bal_r;
+                l->fGain[0]                 = (pan) * bal_l;
+                l->fGain[1]                 = (1.0f - pan) * bal_r;
+                r->fGain[0]                 = (1.0f - pan) * bal_l;
+                r->fGain[1]                 = (pan) * bal_r;
             }
             else
             {
-                primary_channel_t *c    = &vPChannels[0];
+                primary_channel_t * const c = &vPChannels[0];
 
-                c->fOldGain[0]          = c->fGain[0];
-                c->fOldGain[1]          = c->fGain[1];
+                c->fOldGain[0]              = c->fGain[0];
+                c->fOldGain[1]              = c->fGain[1];
 
-                c->fGain[0]             = GAIN_AMP_0_DB;
-                c->fGain[1]             = GAIN_AMP_0_DB;
+                c->fGain[0]                 = GAIN_AMP_0_DB;
+                c->fGain[1]                 = GAIN_AMP_0_DB;
             }
 
             // Check soloing option
             bool has_solo   = false;
             for (size_t i=0; i<nMChannels; ++i)
             {
-                mix_channel_t *c        = &vMChannels[i];
+                mix_channel_t * const c = &vMChannels[i];
                 c->bSolo                = c->pSolo->value() >= 0.5f;
                 if (c->bSolo)
                     has_solo                = true;
@@ -376,11 +380,12 @@ namespace lsp
             // Update channel configuration
             for (size_t i=0; i<nMChannels; ++i)
             {
-                mix_channel_t *c        = &vMChannels[i];
+                mix_channel_t * const c = &vMChannels[i];
 
-                bool mute               = (c->pMute->value() >= 0.5f) || ((has_solo) && (!c->bSolo));
-                float gain              = c->pOutGain->value();
-                float post_gain         = (mute) ? 0.0f : 1.0f;
+                const bool mute         = (c->pMute->value() >= 0.5f) || ((has_solo) && (!c->bSolo));
+                const float dim         = (c->pDim->value() >= 0.5f) ? GAIN_AMP_M_24_DB : GAIN_AMP_0_DB;
+                const float gain        = c->pOutGain->value() * dim;
+                float post_gain         = (mute) ? GAIN_AMP_M_INF_DB : GAIN_AMP_0_DB;
                 if (c->pPhase->value() >= 0.5f)
                     post_gain               = -post_gain;
 
@@ -398,14 +403,14 @@ namespace lsp
             {
                 for (size_t i=0; i<nMChannels; i += 2)
                 {
-                    mix_channel_t *l        = &vMChannels[i];
-                    mix_channel_t *r        = &vMChannels[i+1];
+                    mix_channel_t * const l = &vMChannels[i];
+                    mix_channel_t * const r = &vMChannels[i+1];
 
-                    float pan_l             = l->pPan->value() * 0.005f;
-                    float pan_r             = r->pPan->value() * 0.005f;
-                    float balance           = l->pBalance->value() * 0.01f;
-                    float bal_l             = 1.0f - balance;
-                    float bal_r             = 1.0f + balance;
+                    const float pan_l       = l->pPan->value() * 0.005f;
+                    const float pan_r       = r->pPan->value() * 0.005f;
+                    const float balance     = l->pBalance->value() * 0.01f;
+                    const float bal_l       = 1.0f - balance;
+                    const float bal_r       = 1.0f + balance;
 
                     l->fGain[0]            *= (0.5f - pan_l) * bal_l;
                     l->fGain[1]            *= (0.5f + pan_l) * bal_r;
@@ -654,6 +659,7 @@ namespace lsp
                 v->write("pSolo", c->pSolo);
                 v->write("pMute", c->pMute);
                 v->write("pPhase", c->pPhase);
+                v->write("pDim", c->pDim);
                 v->write("pPan", c->pPan);
                 v->write("pBalance", c->pBalance);
                 v->write("pOutGain", c->pOutGain);
