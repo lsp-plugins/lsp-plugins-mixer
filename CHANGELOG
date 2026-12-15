@@ -3,6 +3,8 @@
 *******************************************************************************
 
 === 1.0.29 ===
+* Added ability to control the gain faders using mouse pointer at any position
+  inside of fader's area.
 * Updated build scripts and dependencies.
 
 === 1.0.28 ===

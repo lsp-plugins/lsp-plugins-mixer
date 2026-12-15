@@ -74,8 +74,10 @@
 				<hsep/>
 			</cell>
 			<ui:with bright="(:cm_${i} or ((${has_solo}) and !:cs_${i})) ? 0.75 : 1.0" bg.bright="(:cm_${i} or ((${has_solo}) and !:cs_${i})) ? :const_bg_darken : 1.0">
-				<fader id="cg_${i}" vexpand="true" angle="1" pad.t="4" scolor="!(:cm_${i} or ((${has_solo}) and !:cs_${i})) ? 'fader' : 'fader_inactive'" button.width="20"/>
-				<value id="cg_${i}" vreduce="true" width.min="48" pad.b="4"/>
+				<align ui:group="grp_fader_${i}" vexpand="true" fill="true" hscale="1" halign="0" vscale="1" valign="0">
+					<fader ui:id="ch_fader_${i}" id="cg_${i}" vexpand="true" angle="1" pad.t="4" scolor="!(:cm_${i} or ((${has_solo}) and !:cs_${i})) ? 'fader' : 'fader_inactive'" button.width="20"/>
+				</align>
+				<value ui:group="grp_fader_${i}" id="cg_${i}" vreduce="true" width.min="48" pad.b="4" fill="true" />
 
 				<!-- Column 2 -->
 				<knob id="cp_${i}r" size="16" scolor="!(:cm_${i} or ((${has_solo}) and !:cs_${i})) ? 'right' : 'cycle_inactive'" pad.r="6"/>
@@ -151,8 +153,11 @@
 						<knob id="bal" size="20" scolor="balance"/>
 						<value id="bal" same.line="true" pad.v="4"/>
 						<hsep bg.color="bg" pad.v="2" vreduce="true" vexpand="false"/>
-						<fader id="g_out" vexpand="true" angle="1" pad.t="4"/>
-						<value id="g_out" vreduce="true" width.min="32" pad.b="4"/>
+						
+						<align ui:group="grp_fader_out" vexpand="true" fill="true" hscale="1" halign="0" vscale="1" valign="0">
+							<fader ui:id="fader_out" id="g_out" vexpand="true" angle="1" pad.t="4"/>
+						</align>
+						<value ui:group="grp_fader_out" id="g_out" vreduce="true" width.min="32" pad.b="4" fill="true" />
 					</vbox>
 					<vsep bg.color="bg" pad.h="2" hreduce="true" hexpand="false"/>
 					<vbox vexpand="true" bg.color="bg_schema">

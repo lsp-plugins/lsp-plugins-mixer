@@ -57,6 +57,7 @@ namespace lsp
         mixer::mixer(const meta::plugin_t *meta)
             : ui::Module(meta)
         {
+            wOutGain        = NULL;
         }
 
         mixer::~mixer()
@@ -84,7 +85,21 @@ namespace lsp
                 c->nIndex       = i+1;
                 c->bNameChanged = false;
 
-                c->wName        = find_widget<tk::Edit>("channel_name", c->nIndex);
+                c->wName        = pWrapper->get_widgetf<tk::Edit>("channel_name_%d", int(c->nIndex));
+                c->wGain        = pWrapper->get_widgetf<tk::Fader>("ch_fader_%d", int(c->nIndex));
+            }
+
+            wOutGain        = pWrapper->get_widget<tk::Fader>("fader_out");
+
+            // Update channel state
+            LSPString grp_name;
+            lltl::parray<tk::Widget> all_widgets;
+
+            for (lltl::iterator<channel_t> it = vChannels.values(); it; ++it)
+            {
+                channel_t * const c = it.get();
+                if (c == NULL)
+                    continue;
 
                 if (c->wName != NULL)
                 {
@@ -92,6 +107,31 @@ namespace lsp
                     c->wName->text()->params()->set_int("id", int(c->nIndex));
 
                     c->wName->slots()->bind(tk::SLOT_CHANGE, slot_channel_name_updated, c);
+                }
+
+                if (c->wGain != NULL)
+                {
+                    grp_name.fmt_utf8("grp_fader_%d", int(c->nIndex));
+                    all_widgets.clear();
+                    pWrapper->controller()->widgets()->query_group(&grp_name, &all_widgets);
+                    for (size_t i=0, n=all_widgets.size(); i<n; ++i)
+                    {
+                        tk::Widget * const w = all_widgets.uget(i);
+                        if (w != NULL)
+                            w->slots()->bind(tk::SLOT_MOUSE_SCROLL, slot_fader_mouse_scroll, c);
+                    }
+                }
+            }
+
+            if (wOutGain != NULL)
+            {
+                all_widgets.clear();
+                pWrapper->controller()->widgets()->query_group("grp_fader_out", &all_widgets);
+                for (size_t i=0, n=all_widgets.size(); i<n; ++i)
+                {
+                    tk::Widget * const w = all_widgets.uget(i);
+                    if (w != NULL)
+                        w->slots()->bind(tk::SLOT_MOUSE_SCROLL, slot_out_fader_mouse_scroll, this);
                 }
             }
 
@@ -103,14 +143,6 @@ namespace lsp
             LSPString uid;
             uid.fmt_ascii("%s_%d", prefix, int(id));
             return pWrapper->port(&uid);
-        }
-
-        template <class T>
-        T *mixer::find_widget(const char *prefix, size_t id)
-        {
-            LSPString uid;
-            uid.fmt_ascii("%s_%d", prefix, int(id));
-            return pWrapper->controller()->widgets()->get<T>(&uid);
         }
 
         void mixer::notify(ui::IPort *port, size_t flags)
@@ -230,6 +262,22 @@ namespace lsp
             channel_t * const c = static_cast<channel_t *>(ptr);
             c->bNameChanged     = true;
 
+            return STATUS_OK;
+        }
+
+        status_t mixer::slot_fader_mouse_scroll(tk::Widget *sender, void *ptr, void *data)
+        {
+            const ws::event_t * const ev = static_cast<ws::event_t *>(data);
+            channel_t * const c = static_cast<channel_t *>(ptr);
+            c->wGain->handle_event(ev);
+            return STATUS_OK;
+        }
+
+        status_t mixer::slot_out_fader_mouse_scroll(tk::Widget *sender, void *ptr, void *data)
+        {
+            const ws::event_t * const ev = static_cast<ws::event_t *>(data);
+            mixer * const self = static_cast<mixer *>(ptr);
+            self->wOutGain->handle_event(ev);
             return STATUS_OK;
         }
 
