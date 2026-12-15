@@ -1,6 +1,6 @@
 /*
- * Copyright (C) 2024 Linux Studio Plugins Project <https://lsp-plug.in/>
- *           (C) 2024 Vladimir Sadovnikov <sadko4u@gmail.com>
+ * Copyright (C) 2026 Linux Studio Plugins Project <https://lsp-plug.in/>
+ *           (C) 2026 Vladimir Sadovnikov <sadko4u@gmail.com>
  *
  * This file is part of lsp-plugins-mixer
  * Created on: 25 нояб. 2020 г.
@@ -72,12 +72,12 @@ namespace lsp
             // Generate channels
             for (size_t i=0; ; ++i)
             {
-                ui::IPort *ch = find_port("cg", i+1);
+                ui::IPort * const ch = find_port("cg", i+1);
                 if (ch == NULL)
                     break;
 
                 // Add one more channel
-                channel_t *c = vChannels.add();
+                channel_t * const c = vChannels.add();
                 if (c == NULL)
                     return STATUS_NO_MEM;
 
@@ -123,7 +123,7 @@ namespace lsp
 
             for (size_t i=0, n=vChannels.size(); i<n; ++i)
             {
-                channel_t *c = vChannels.uget(i);
+                channel_t * const c = vChannels.uget(i);
                 if ((c->wName == NULL) || (!c->bNameChanged))
                     continue;
 
@@ -156,7 +156,7 @@ namespace lsp
             size_t changes = 0;
             for (size_t i=0, n=vChannels.size(); i<n; ++i)
             {
-                channel_t *c = vChannels.uget(i);
+                channel_t * const c = vChannels.uget(i);
                 if ((c->wName != NULL) && (c->bNameChanged))
                     ++changes;
             }
@@ -164,7 +164,7 @@ namespace lsp
             // Apply instrument names to KVT
             if (changes > 0)
             {
-                core::KVTStorage *kvt = wrapper()->kvt_lock();
+                core::KVTStorage * const kvt = wrapper()->kvt_lock();
                 if (kvt != NULL)
                 {
                     sync_channel_names(kvt);
@@ -190,7 +190,7 @@ namespace lsp
                 {
                     for (size_t i=0, n=vChannels.size(); i<n; ++i)
                     {
-                        channel_t *c = vChannels.uget(i);
+                        channel_t * const c = vChannels.uget(i);
                         if ((c->wName == NULL) || (c->nIndex != size_t(index)))
                             continue;
 
@@ -203,13 +203,13 @@ namespace lsp
 
         status_t mixer::reset_settings()
         {
-            core::KVTStorage *kvt = wrapper()->kvt_lock();
+            core::KVTStorage * const kvt = wrapper()->kvt_lock();
             if (kvt != NULL)
             {
                 // Reset all names for all instruments
                 for (size_t i=0, n=vChannels.size(); i<n; ++i)
                 {
-                    channel_t *c = vChannels.uget(i);
+                    channel_t * const c = vChannels.uget(i);
                     if (c->wName == NULL)
                         continue;
 
@@ -227,8 +227,8 @@ namespace lsp
 
         status_t mixer::slot_channel_name_updated(tk::Widget *sender, void *ptr, void *data)
         {
-            channel_t *c    = static_cast<channel_t *>(ptr);
-            c->bNameChanged = true;
+            channel_t * const c = static_cast<channel_t *>(ptr);
+            c->bNameChanged     = true;
 
             return STATUS_OK;
         }

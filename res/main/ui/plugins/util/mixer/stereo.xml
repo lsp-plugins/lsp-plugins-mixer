@@ -11,18 +11,13 @@
 		<ui:for id="i" first="1" count=":channels">
 			<!-- Column 1 -->
 			<ui:if test=":i ieq 1">
-				<cell cols="12">
+				<cell cols="${3 * :channels}">
 					<hbox>
 						<shmlink id="return" pad.v="4" pad.l="6"/>
 						<shmlink id="send" pad.v="4" pad.h="6"/>
 						<vsep bg.color="bg" pad.h="2" hreduce="true" hexpand="false"/>
 						<void hexpand="true"/>
 					</hbox>
-				</cell>
-			</ui:if>
-			<ui:if test=":i igt 4">
-				<cell cols="3" pad.v="4">
-					<label/>
 				</cell>
 			</ui:if>
 			<cell cols="3" bg.color="bg" pad.v="2" vreduce="true" vexpand="false">
