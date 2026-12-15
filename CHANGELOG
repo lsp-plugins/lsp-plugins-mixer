@@ -3,6 +3,7 @@
 *******************************************************************************
 
 === 1.0.29 ===
+* Extended the maximum amplification gain for faders up to +36 dB.
 * Added ability to control the gain faders using mouse pointer at any position
   inside of fader's area.
 * Updated build scripts and dependencies.
