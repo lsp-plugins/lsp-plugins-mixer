@@ -39,6 +39,7 @@ namespace lsp
                 {
                     tk::Edit                   *wName;          // Edit that holds channel name
                     tk::Fader                  *wGain;          // Gain control fader
+                    tk::Fader                  *wBalance;       // Balance control fader
 
                     size_t                      nIndex;         // Channel index
                     bool                        bNameChanged;   // Indicator that channel name has changed
@@ -57,6 +58,7 @@ namespace lsp
             protected:
                 static status_t     slot_channel_name_updated(tk::Widget *sender, void *ptr, void *data);
                 static status_t     slot_fader_mouse_scroll(tk::Widget *sender, void *ptr, void *data);
+                static status_t     slot_balance_mouse_scroll(tk::Widget *sender, void *ptr, void *data);
                 static status_t     slot_out_fader_mouse_scroll(tk::Widget *sender, void *ptr, void *data);
 
             public:

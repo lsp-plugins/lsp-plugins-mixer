@@ -36,10 +36,6 @@ namespace lsp
          */
         class mixer: public plug::Module
         {
-            private:
-                mixer & operator = (const mixer &);
-                mixer (const mixer &);
-
             protected:
                 typedef struct primary_channel_t
                 {
@@ -109,6 +105,10 @@ namespace lsp
 
             public:
                 explicit mixer(const meta::plugin_t *meta);
+                mixer(const mixer &) = delete;
+                mixer(mixer &&) = delete;
+                mixer & operator = (const mixer &) = delete;
+                mixer & operator = (mixer &&) = delete;
                 virtual ~mixer() override;
 
                 virtual void        init(plug::IWrapper *wrapper, plug::IPort **ports) override;

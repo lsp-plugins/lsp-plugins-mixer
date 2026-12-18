@@ -87,6 +87,7 @@ namespace lsp
 
                 c->wName        = pWrapper->get_widgetf<tk::Edit>("channel_name_%d", int(c->nIndex));
                 c->wGain        = pWrapper->get_widgetf<tk::Fader>("ch_fader_%d", int(c->nIndex));
+                c->wBalance     = pWrapper->get_widgetf<tk::Fader>("bal_fader_%d", int(c->nIndex));
             }
 
             wOutGain        = pWrapper->get_widget<tk::Fader>("fader_out");
@@ -119,6 +120,19 @@ namespace lsp
                         tk::Widget * const w = all_widgets.uget(i);
                         if (w != NULL)
                             w->slots()->bind(tk::SLOT_MOUSE_SCROLL, slot_fader_mouse_scroll, c);
+                    }
+                }
+
+                if (c->wBalance != NULL)
+                {
+                    grp_name.fmt_utf8("grp_balance_%d", int(c->nIndex));
+                    all_widgets.clear();
+                    pWrapper->controller()->widgets()->query_group(&grp_name, &all_widgets);
+                    for (size_t i=0, n=all_widgets.size(); i<n; ++i)
+                    {
+                        tk::Widget * const w = all_widgets.uget(i);
+                        if (w != NULL)
+                            w->slots()->bind(tk::SLOT_MOUSE_SCROLL, slot_balance_mouse_scroll, c);
                     }
                 }
             }
@@ -278,6 +292,14 @@ namespace lsp
             const ws::event_t * const ev = static_cast<ws::event_t *>(data);
             mixer * const self = static_cast<mixer *>(ptr);
             self->wOutGain->handle_event(ev);
+            return STATUS_OK;
+        }
+
+        status_t mixer::slot_balance_mouse_scroll(tk::Widget *sender, void *ptr, void *data)
+        {
+            const ws::event_t * const ev = static_cast<ws::event_t *>(data);
+            channel_t * const c = static_cast<channel_t *>(ptr);
+            c->wBalance->handle_event(ev);
             return STATUS_OK;
         }
 

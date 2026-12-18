@@ -62,13 +62,15 @@
 			</cell>
 			<ui:with bright="(:cm_${i} or ((${has_solo}) and !:cs_${i})) ? 0.75 : 1.0" bg.bright="(:cm_${i} or ((${has_solo}) and !:cs_${i})) ? :const_bg_darken : 1.0">
 				<cell cols="2" pad.v="4">
-					<label text="labels.balance"/>
+					<label ui:group="grp_balance_${i}" text="labels.balance" fill="true" />
 				</cell>
 				<cell cols="2" pad.h="6">
-					<fader id="cb_${i}" ui:inject="Fader_balance" bcolor="!(:cm_${i} or ((${has_solo}) and !:cs_${i})) ? 'fader_balance' : 'fader_inactive'" scolor="!(:cm_${i} or ((${has_solo}) and !:cs_${i})) ? 'fader_balance' : 'fader_inactive'"/>
+					<align ui:group="grp_balance_${i}" fill="true" hscale="1" halign="0" vscale="1" valign="0">
+						<fader ui:id="bal_fader_${i}" id="cb_${i}" ui:inject="Fader_balance" bcolor="!(:cm_${i} or ((${has_solo}) and !:cs_${i})) ? 'fader_balance' : 'fader_inactive'" scolor="!(:cm_${i} or ((${has_solo}) and !:cs_${i})) ? 'fader_balance' : 'fader_inactive'"/>
+					</align>
 				</cell>
 				<cell cols="2" pad.v="4">
-					<value id="cb_${i}" same.line="true"/>
+					<value ui:group="grp_balance_${i}" id="cb_${i}" same.line="true" fill="true" />
 				</cell>
 			</ui:with>
 			<cell cols="2" bg.color="bg" pad.v="2" vreduce="true" vexpand="false">
