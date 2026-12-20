@@ -2,6 +2,9 @@
 * RECENT CHANGES
 *******************************************************************************
 
+=== 1.0.30 ===
+
+
 === 1.0.29 ===
 * Extended the maximum amplification gain for faders up to +36 dB.
 * Added ability to control the gain and balance faders with mouse scroll by
