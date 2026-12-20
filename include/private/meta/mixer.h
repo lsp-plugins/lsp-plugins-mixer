@@ -1,6 +1,6 @@
 /*
- * Copyright (C) 2020 Linux Studio Plugins Project <https://lsp-plug.in/>
- *           (C) 2020 Vladimir Sadovnikov <sadko4u@gmail.com>
+ * Copyright (C) 2026 Linux Studio Plugins Project <https://lsp-plug.in/>
+ *           (C) 2026 Vladimir Sadovnikov <sadko4u@gmail.com>
  *
  * This file is part of lsp-plugins-mixer
  * Created on: 25 нояб. 2020 г.
@@ -35,7 +35,7 @@ namespace lsp
         typedef struct mixer
         {
             static constexpr float  CHANNEL_GAIN_MIN    = GAIN_AMP_M_INF_DB;
-            static constexpr float  CHANNEL_GAIN_MAX    = GAIN_AMP_P_12_DB;
+            static constexpr float  CHANNEL_GAIN_MAX    = GAIN_AMP_P_36_DB;
             static constexpr float  CHANNEL_GAIN_DFL    = GAIN_AMP_0_DB;
             static constexpr float  CHANNEL_GAIN_STEP   = 0.01f;
         } mixer;

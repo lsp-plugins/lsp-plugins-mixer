@@ -43,11 +43,12 @@
 			</cell>
 			<ui:with bright="(:cm_${i} or ((${has_solo}) and !:cs_${i})) ? 0.75 : 1.0" bg.bright="(:cm_${i} or ((${has_solo}) and !:cs_${i})) ? :const_bg_darken : 1.0">
 				<cell cols="2" pad.v="4" pad.h="6">
-					<hbox>
+					<grid rows="2" cols="2">
 						<button id="cs_${i}" text="labels.chan.S_olo" ui:inject="Button_green_8" font.size="8" pad.r="6" hfill="true" expand="false"/>
-						<button id="cm_${i}" text="labels.chan.M_ute" ui:inject="Button_red_8" font.size="8" pad.r="6" hfill="true" expand="false"/>
-						<button id="ci_${i}" text="labels.chan.P_hase" ui:inject="Button_yellow_8" font.size="8" hfill="true" expand="false"/>
-					</hbox>
+						<button id="cm_${i}" text="labels.chan.M_ute" ui:inject="Button_red_8" font.size="8" hfill="true" expand="false"/>
+						<button id="ci_${i}" text="labels.chan.P_hase" ui:inject="Button_yellow_8" font.size="8" pad.r="6" hfill="true" expand="false"/>
+						<button id="cd_${i}" text="labels.chan.D_im" ui:inject="Button_blue_8" font.size="8" hfill="true" expand="false"/>
+					</grid>
 				</cell>
 			</ui:with>
 			<cell cols="2" bg.color="bg" pad.v="2" vreduce="true" vexpand="false">
@@ -55,8 +56,10 @@
 			</cell>
 			<ui:with bright="(:cm_${i} or ((${has_solo}) and !:cs_${i})) ? 0.75 : 1.0" bg.bright="(:cm_${i} or ((${has_solo}) and !:cs_${i})) ? :const_bg_darken : 1.0">
 				<vbox vexpand="true">
-					<fader id="cg_${i}" vexpand="true" angle="1" pad.t="4" scolor="!(:cm_${i} or ((${has_solo}) and !:cs_${i})) ? 'fader' : 'fader_inactive'"/>
-					<value id="cg_${i}" vreduce="true" width.min="48" pad.b="4"/>
+					<align ui:group="grp_fader_${i}" vexpand="true" fill="true" hscale="1" halign="0" vscale="1" valign="0">
+						<fader ui:id="ch_fader_${i}" id="cg_${i}" vexpand="true" angle="1" pad.t="4" scolor="!(:cm_${i} or ((${has_solo}) and !:cs_${i})) ? 'fader' : 'fader_inactive'"/>
+					</align>
+					<value ui:group="grp_fader_${i}" id="cg_${i}" vreduce="true" width.min="48" pad.b="4" fill="true" />
 				</vbox>
 			</ui:with>
 			<ledmeter height.min="256" vexpand="true" angle="1" bright="(:cm_${i} or ((${has_solo}) and !:cs_${i})) ? :const_led_darken : 1.0" bg.bright="(:cm_${i} or ((${has_solo}) and !:cs_${i})) ? :const_bg_darken : 1.0">
@@ -115,8 +118,10 @@
 					</vbox>
 					<vsep bg.color="bg" pad.h="2" hreduce="true" hexpand="false"/>
 					<vbox>
-						<fader id="g_out" vexpand="true" angle="1" pad.t="4"/>
-						<value id="g_out" vreduce="true" width.min="32" pad.b="4"/>
+						<align ui:group="grp_fader_out" vexpand="true" fill="true" hscale="1" halign="0" vscale="1" valign="0">
+							<fader ui:id="fader_out" id="g_out" vexpand="true" angle="1" pad.t="4"/>
+						</align>
+						<value ui:group="grp_fader_out" id="g_out" vreduce="true" width.min="32" pad.b="4" fill="true" />
 					</vbox>
 					<vsep bg.color="bg" pad.h="2" hreduce="true" hexpand="false"/>
 					<vbox vexpand="true" bg.color="bg_schema">

@@ -1,6 +1,6 @@
 /*
- * Copyright (C) 2023 Linux Studio Plugins Project <https://lsp-plug.in/>
- *           (C) 2023 Vladimir Sadovnikov <sadko4u@gmail.com>
+ * Copyright (C) 2026 Linux Studio Plugins Project <https://lsp-plug.in/>
+ *           (C) 2026 Vladimir Sadovnikov <sadko4u@gmail.com>
  *
  * This file is part of lsp-plugins-mixer
  * Created on: 25 нояб. 2020 г.
@@ -36,10 +36,6 @@ namespace lsp
          */
         class mixer: public plug::Module
         {
-            private:
-                mixer & operator = (const mixer &);
-                mixer (const mixer &);
-
             protected:
                 typedef struct primary_channel_t
                 {
@@ -82,6 +78,7 @@ namespace lsp
                     plug::IPort        *pSolo;          // Solo switch
                     plug::IPort        *pMute;          // Mute switch
                     plug::IPort        *pPhase;         // Phase invert switch
+                    plug::IPort        *pDim;           // Dim button
                     plug::IPort        *pPan;           // Panning port
                     plug::IPort        *pBalance;       // Balance port
                     plug::IPort        *pOutGain;       // Output gain
@@ -108,6 +105,10 @@ namespace lsp
 
             public:
                 explicit mixer(const meta::plugin_t *meta);
+                mixer(const mixer &) = delete;
+                mixer(mixer &&) = delete;
+                mixer & operator = (const mixer &) = delete;
+                mixer & operator = (mixer &&) = delete;
                 virtual ~mixer() override;
 
                 virtual void        init(plug::IWrapper *wrapper, plug::IPort **ports) override;

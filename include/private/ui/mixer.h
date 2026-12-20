@@ -1,6 +1,6 @@
 /*
- * Copyright (C) 2024 Linux Studio Plugins Project <https://lsp-plug.in/>
- *           (C) 2024 Vladimir Sadovnikov <sadko4u@gmail.com>
+ * Copyright (C) 2026 Linux Studio Plugins Project <https://lsp-plug.in/>
+ *           (C) 2026 Vladimir Sadovnikov <sadko4u@gmail.com>
  *
  * This file is part of lsp-plugins-mixer
  * Created on: 20 февр. 2024 г.
@@ -38,6 +38,8 @@ namespace lsp
                 typedef struct channel_t
                 {
                     tk::Edit                   *wName;          // Edit that holds channel name
+                    tk::Fader                  *wGain;          // Gain control fader
+                    tk::Fader                  *wBalance;       // Balance control fader
 
                     size_t                      nIndex;         // Channel index
                     bool                        bNameChanged;   // Indicator that channel name has changed
@@ -45,18 +47,19 @@ namespace lsp
 
             protected:
                 lltl::darray<channel_t>     vChannels;          // List of channels
+                tk::Fader                  *wOutGain;           // Output gain control fader
 
             protected:
                 ui::IPort          *find_port(const char *prefix, size_t id);
-
-                template <class T>
-                T                  *find_widget(const char *prefix, size_t id);
 
                 void                sync_channel_names(core::KVTStorage *kvt);
                 void                set_channel_name(core::KVTStorage *kvt, int id, const char *name);
 
             protected:
                 static status_t     slot_channel_name_updated(tk::Widget *sender, void *ptr, void *data);
+                static status_t     slot_fader_mouse_scroll(tk::Widget *sender, void *ptr, void *data);
+                static status_t     slot_balance_mouse_scroll(tk::Widget *sender, void *ptr, void *data);
+                static status_t     slot_out_fader_mouse_scroll(tk::Widget *sender, void *ptr, void *data);
 
             public:
                 explicit mixer(const meta::plugin_t *meta);

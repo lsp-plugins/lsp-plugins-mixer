@@ -26,7 +26,7 @@
 
 #define LSP_PLUGINS_MIXER_VERSION_MAJOR       1
 #define LSP_PLUGINS_MIXER_VERSION_MINOR       0
-#define LSP_PLUGINS_MIXER_VERSION_MICRO       28
+#define LSP_PLUGINS_MIXER_VERSION_MICRO       29
 
 #define LSP_PLUGINS_MIXER_VERSION  \
     LSP_MODULE_VERSION( \
@@ -39,6 +39,10 @@ namespace lsp
 {
     namespace meta
     {
+        // Different revisions
+        #define REV_0           0
+        #define REV_1           1
+
         //-------------------------------------------------------------------------
         // Plugin metadata
         #define MIX_MONO_PORTS \
@@ -57,6 +61,7 @@ namespace lsp
             SWITCH("cs" id, "Channel solo " label, "Solo " label, 0.0f), \
             SWITCH("cm" id, "Channel mute " label, "Mute " label, 0.0f), \
             SWITCH("ci" id, "Channel phase invert " label, "Phase " label, 0.0f), \
+            ADDON_SWITCH(REV_1, "cd" id, "Channel dim " label, "Dim " label, 0.0f), \
             LOG_CONTROL("cg" id, "Channel gain " label, "Gain " label, U_GAIN_AMP, meta::mixer::CHANNEL_GAIN), \
             METER_GAIN("cl" id, "Channel signal level " label, GAIN_AMP_P_48_DB)
 
@@ -67,6 +72,7 @@ namespace lsp
             SWITCH("cs" id, "Channel solo " label, "Solo " label, 0.0f), \
             SWITCH("cm" id, "Channel mute " label, "Mute " label, 0.0f), \
             SWITCH("ci" id, "Channel phase invert " label, "Phase " label, 0.0f), \
+            ADDON_SWITCH(REV_1, "cd" id, "Channel dim " label, "Dim " label, 0.0f), \
             PAN_CTL("cp" id "l", "Channel pan left " label, "Pan L " label, -100.0f), \
             PAN_CTL("cp" id "r", "Channel pan right " label, "Pan R " label, 100.0f), \
             PAN_CTL("cb" id, "Channel output balance " label, "Balance " label, 0.0f), \
